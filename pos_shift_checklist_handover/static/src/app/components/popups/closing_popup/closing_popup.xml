@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_shift_checklist_handover.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('notes-container')]" position="before">
+            <t t-set="schStatus" t-value="this.schState.status"/>
+            <div t-if="schStatus and schStatus.enabled" class="o_sch_closing_status alert d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 mb-0"
+                 t-att-class="schStatus.blocked or schStatus.no_shift ? 'alert-warning' : 'alert-success'" role="status">
+                <span>
+                    <i class="oi me-1" t-att-data-icon="schStatus.blocked or schStatus.no_shift ? 'warning' : 'check_circle'" role="img"/>
+                    <t t-if="schStatus.no_shift" t-out="schStatus.message"/>
+                    <t t-else="">Shift checklist: <strong><t t-out="schStatus.done"/>/<t t-out="schStatus.total"/></strong> done<t t-if="schStatus.missing_count">, <t t-out="schStatus.missing_count"/> required item(s) open</t><t t-if="schStatus.note_missing">, handover note missing</t></t>
+                </span>
+                <button t-if="schStatus.shift_id" class="btn btn-sm btn-secondary" t-on-click="() => this.schOpenShift()">Open checklist</button>
+            </div>
+        </xpath>
+    </t>
+</templates>

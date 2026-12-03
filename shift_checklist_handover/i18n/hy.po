@@ -1,0 +1,1339 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* shift_checklist_handover
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 23:24+0000\n"
+"PO-Revision-Date: 2026-12-01 23:24+0000\n"
+"Last-Translator: Yerevan Digital Co\n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: shift_checklist_handover
+#: model:ir.module.module,description:base.module_shift_checklist_handover
+msgid ""
+"\n"
+"Shift Checklists & Handover for Odoo 20.0. Uses Community modules only and has been\n"
+"tested on Odoo 20.0 Community.\n"
+"\n"
+"Opening and closing checklists with shift handover notes for any team: store,\n"
+"kitchen, front desk or warehouse. Staff mark tasks done or skip them with a\n"
+"reason, add notes and photos, and, when the shift point requires it, confirm they\n"
+"have read the previous shift's handover note. Managers review skipped and missed\n"
+"items in Exceptions, force close or cancel shifts and print a PDF shift report.\n"
+"Multi-company, with Staff and Manager access rights.\n"
+"\n"
+"The free add-on pos_shift_checklist_handover installs automatically with Point\n"
+"of Sale and can block ordinary users from closing a register until required\n"
+"items are done or skipped with a reason.\n"
+msgstr ""
+"\n"
+"Հերթափոխի ստուգաթերթեր և հանձնում՝ Odoo 20.0-ի համար։ Օգտագործում է միայն Community\n"
+"մոդուլներ և փորձարկվել է Odoo 20.0 Community-ում։\n"
+"\n"
+"Բացման և փակման ստուգաթերթեր՝ հերթափոխի հանձնման նշումներով ցանկացած թիմի համար՝\n"
+"խանութ, խոհանոց, ընդունարան կամ պահեստ։ Անձնակազմը կատարում է առաջադրանքները կամ բաց է\n"
+"թողնում դրանք՝ նշելով պատճառը, ավելացնում է նշումներ և լուսանկարներ և, եթե հերթափոխի\n"
+"կետը պահանջում է, հաստատում, որ կարդացել է նախորդ հերթափոխի հանձնման նշումը։\n"
+"Կառավարիչները «Բացառություններ» բաժնում ստուգում են բաց թողնված և չկատարված կետերը,\n"
+"հարկադրաբար փակում կամ չեղարկում են հերթափոխերը և տպում հերթափոխի PDF հաշվետվությունը։\n"
+"Մի քանի ընկերության աջակցություն՝ «Անձնակազմ» և «Կառավարիչ» մուտքի իրավունքներով։\n"
+"\n"
+"Անվճար հավելումը՝ pos_shift_checklist_handover, ինքնաբերաբար տեղադրվում է Վաճառքի կետի\n"
+"հետ և կարող է արգելել սովորական օգտատերերին փակել դրամարկղը, մինչև պարտադիր կետերը\n"
+"կատարված կամ պատճառի նշումով բաց թողնված չեն։\n"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "\"%s\" is already done or skipped. Reset it before changing it."
+msgstr "«%s» կետն արդեն կատարված կամ բաց թողնված է։ Փոխելուց առաջ վերակայեք այն։"
+
+#. module: shift_checklist_handover
+#: model:ir.actions.report,print_report_name:shift_checklist_handover.action_report_shift_checklist
+msgid "'Shift Checklist - %s' % object.name"
+msgstr "'Հերթափոխի ստուգաթերթ - %s' % object.name"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "* Required task"
+msgstr "* Պարտադիր առաջադրանք"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_kanban
+msgid "<span>Current shift: </span>"
+msgstr "<span>Ընթացիկ հերթափոխ՝ </span>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_kanban
+msgid "<span>Last closed: </span>"
+msgstr "<span>Վերջին փակվածը՝ </span>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "<span>Shift</span>"
+msgstr "<span>Հերթափոխ</span>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "<strong>Closed: </strong>"
+msgstr "<strong>Փակվել է՝ </strong>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "<strong>Exceptions: </strong>"
+msgstr "<strong>Բացառություններ՝ </strong>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "<strong>Handover note from the previous shift</strong>"
+msgstr "<strong>Նախորդ հերթափոխի հանձնման նշումը</strong>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "<strong>Opened: </strong>"
+msgstr "<strong>Բացվել է՝ </strong>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "<strong>Shift point: </strong>"
+msgstr "<strong>Հերթափոխի կետ՝ </strong>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "<strong>Started: </strong>"
+msgstr "<strong>Սկսվել է՝ </strong>"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "<strong>Status: </strong>"
+msgstr "<strong>Կարգավիճակ՝ </strong>"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_point__require_handover_note
+msgid "A handover note for the next shift is required to close a shift."
+msgstr "Հերթափոխը փակելու համար պահանջվում է հանձնման նշում հաջորդ հերթափոխի համար։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_task__needs_note
+msgid "A note must be entered to mark the task as done."
+msgstr "Առաջադրանքը կատարված նշելու համար պետք է նշում մուտքագրել։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_task__needs_photo
+msgid "A photo must be attached to mark the task as done."
+msgstr "Առաջադրանքը կատարված նշելու համար պետք է լուսանկար կցել։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_point
+msgid ""
+"A shift point is a place where a team works shifts, such as a shop counter, a kitchen\n"
+"                or a warehouse. Add its opening and closing tasks; every new shift copies them."
+msgstr ""
+"Հերթափոխի կետը վայր է, որտեղ թիմն աշխատում է հերթափոխերով, օրինակ՝ խանութի վաճառասեղան, խոհանոց\n"
+"                կամ պահեստ։ Ավելացրեք դրա բացման և փակման առաջադրանքները. յուրաքանչյուր նոր հերթափոխ պատճենում է դրանք։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__ack_count
+msgid "Ack Count"
+msgstr "Հաստատումների քանակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__ack_ids model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Acknowledgements"
+msgstr "Ընթերցման հաստատումներ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_ack.py:0
+msgid "Acknowledgements cannot be changed."
+msgstr "Ընթերցման հաստատումները հնարավոր չէ փոխել։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_needaction model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_needaction
+msgid "Action Needed"
+msgstr "Գործողություն է պահանջվում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__active model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__active
+msgid "Active"
+msgstr "Ակտիվ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_ids
+msgid "Activities"
+msgstr "Գործողություններ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Բացառիկ գործողության ձևավորում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Գործողությունների պլաններ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_state
+msgid "Activity State"
+msgstr "Գործողության վիճակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Գործողության տեսակի պատկերակ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Add a photo to complete \"%s\"."
+msgstr "«%s» կատարելու համար ավելացրեք լուսանկար։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_form
+msgid "All Shift Checklists staff"
+msgstr "Հերթափոխի ստուգաթերթերի ամբողջ անձնակազմը"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_ack.py:0
+msgid "An acknowledgement must refer to the previous shift of the same point."
+msgstr "Ընթերցման հաստատումը պետք է վերաբերի նույն կետի նախորդ հերթափոխին։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_form model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_search
+msgid "Archived"
+msgstr "Արխիվացված"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0 model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_point_my
+msgid "Ask your manager to create a shift point and add you to its staff."
+msgstr "Խնդրեք Ձեր կառավարչին ստեղծել հերթափոխի կետ և Ձեզ ավելացնել դրա անձնակազմին։"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_ir_attachment
+msgid "Attachment"
+msgstr "Կցորդ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_attachment_count model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_attachment_count
+msgid "Attachment Count"
+msgstr "Կցորդների քանակ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_lines
+msgid "By"
+msgstr "Ում կողմից"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Cancel this shift? Its checklist is kept but it no longer counts as a shift."
+msgstr "Չեղարկե՞լ այս հերթափոխը։ Դրա ստուգաթերթը կպահպանվի, բայց այն այլևս չի համարվի հերթափոխ։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_shift__state__cancel model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Cancelled"
+msgstr "Չեղարկված"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__line_ids
+msgid "Checklist"
+msgstr "Ստուգաթերթ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Checklist items are copied from the tasks of the shift point."
+msgstr "Ստուգաթերթի կետերը պատճենվում են հերթափոխի կետի առաջադրանքներից։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/ir_attachment.py:0
+msgid "Checklist photos can only be changed on the checklist item."
+msgstr "Ստուգաթերթի լուսանկարները կարելի է փոխել միայն ստուգաթերթի կետում։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Choose the shift point of the shift."
+msgstr "Ընտրեք հերթափոխի կետը։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Close Shift"
+msgstr "Փակել հերթափոխը"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_shift__state__closed model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "Closed"
+msgstr "Փակված"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__closed_by_id
+msgid "Closed By"
+msgstr "Փակել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__stop_at
+msgid "Closed On"
+msgstr "Փակվել է"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Closed and cancelled shifts cannot be changed."
+msgstr "Փակված և չեղարկված հերթափոխերը հնարավոր չէ փոխել։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_line__phase__closing model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_task__phase__closing model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_kanban
+msgid "Closing"
+msgstr "Փակում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__closing_line_ids
+msgid "Closing Checklist"
+msgstr "Փակման ստուգաթերթ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__closing_progress
+msgid "Closing Progress"
+msgstr "Փակման առաջընթաց"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__closing_summary
+msgid "Closing Summary"
+msgstr "Փակման ամփոփում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__closing_task_ids model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_form
+msgid "Closing Tasks"
+msgstr "Փակման առաջադրանքներ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "Closing checklist ("
+msgstr "Փակման ստուգաթերթ ("
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__company_id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__company_id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__company_id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__company_id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__company_id
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: shift_checklist_handover
+#: model:ir.ui.menu,name:shift_checklist_handover.menu_shift_checklist_config
+msgid "Configuration"
+msgstr "Կազմաձևում"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_kanban
+msgid "Continue Shift"
+msgstr "Շարունակել հերթափոխը"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_point
+msgid "Create your first shift point"
+msgstr "Ստեղծեք Ձեր առաջին հերթափոխի կետը"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__create_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__create_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__create_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__create_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__create_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__create_uid
+msgid "Created by"
+msgstr "Ստեղծել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__create_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__create_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__create_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__create_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__create_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__create_date
+msgid "Created on"
+msgstr "Ստեղծվել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__open_shift_id
+msgid "Current Shift"
+msgstr "Ընթացիկ հերթափոխ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "Date"
+msgstr "Ամսաթիվ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "Day"
+msgstr "Օր"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__description model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__description
+msgid "Description"
+msgstr "Նկարագրություն"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_force_close_wizard_form
+msgid "Discard"
+msgstr "Մերժել"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_ir_attachment__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_mail_message__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_defaults_mixin__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__display_name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անուն"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_line__state__done model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Done"
+msgstr "Կատարված"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__done_by_id
+msgid "Done By"
+msgstr "Կատարել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__done_at
+msgid "Done On"
+msgstr "Կատարվել է"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Enter a note to complete \"%s\"."
+msgstr "«%s» կատարելու համար մուտքագրեք նշում։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Enter the reason in the note before skipping \"%s\"."
+msgstr "«%s» բաց թողնելուց առաջ նշման մեջ գրեք պատճառը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Enter the reason in the note to skip \"%s\"."
+msgstr "«%s» բաց թողնելու համար նշման մեջ գրեք պատճառը։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_force_close_wizard_form
+msgid "Every open checklist item will be marked as missed and the reason is logged on the shift."
+msgstr "Ստուգաթերթի բոլոր չավարտված կետերը կնշվեն որպես չկատարված, իսկ պատճառը կգրանցվի հերթափոխում։"
+
+#. module: shift_checklist_handover
+#: model:ir.actions.act_window,name:shift_checklist_handover.action_shift_checklist_line_exceptions model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__exception_count model:ir.ui.menu,name:shift_checklist_handover.menu_shift_checklist_exceptions model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_graph
+msgid "Exceptions"
+msgstr "Բացառություններ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid ""
+"Finish or skip these required opening tasks first:\n"
+"%s"
+msgstr ""
+"Նախ կատարեք կամ բաց թողեք բացման այս պարտադիր առաջադրանքները՝\n"
+"%s"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid ""
+"Finish or skip these required tasks first:\n"
+"%s"
+msgstr ""
+"Նախ կատարեք կամ բաց թողեք այս պարտադիր առաջադրանքները՝\n"
+"%s"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_follower_ids model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_follower_ids
+msgid "Followers"
+msgstr "Հետևորդներ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_partner_ids model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Հետևորդներ (գործընկերներ)"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_force_close_wizard_form model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Force Close"
+msgstr "Հարկադրաբար փակել"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__force_close_reason
+msgid "Force Close Reason"
+msgstr "Հարկադիր փակման պատճառ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0 model:ir.model,name:shift_checklist_handover.model_shift_checklist_force_close_wizard
+msgid "Force Close Shift"
+msgstr "Հերթափոխի հարկադիր փակում"
+
+#. module: shift_checklist_handover
+#: model:ir.module.module,summary:base.module_shift_checklist_handover
+msgid "Free opening and closing checklists with shift handover notes for any team (store, kitchen, front desk, warehouse). Optional POS add-on can block closing the register until required items are done or skipped with a reason."
+msgstr "Բացման և փակման անվճար ստուգաթերթեր՝ հերթափոխի հանձնման նշումներով ցանկացած թիմի համար (խանութ, խոհանոց, ընդունարան, պահեստ)։ Վաճառքի կետի լրացուցիչ հավելումը կարող է արգելել դրամարկղի փակումը, մինչև պարտադիր կետերը կատարված կամ պատճառի նշումով բաց թողնված չեն։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_point__point_type__front_desk
+msgid "Front Desk"
+msgstr "Ընդունարան"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Handover"
+msgstr "Հանձնում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__handover_shift_id
+msgid "Handover From"
+msgstr "Հանձնող հերթափոխ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__handover_note
+msgid "Handover Note"
+msgstr "Հանձնման նշում"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_shift_checklist_ack
+msgid "Handover Note Acknowledgement"
+msgstr "Հանձնման նշման ընթերցման հաստատում"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "Handover note"
+msgstr "Հանձնման նշում"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Handover note for the next shift"
+msgstr "Հանձնման նշում հաջորդ հերթափոխի համար"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_ack.py:0
+msgid "Handover note read by %(user)s at the start of %(shift)s."
+msgstr "%(user)s-ը կարդացել է հանձնման նշումը %(shift)s հերթափոխի սկզբում։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Handover note:"
+msgstr "Հանձնման նշում՝"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__has_message model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__has_message
+msgid "Has Message"
+msgstr "Ունի հաղորդագրություն"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__has_previous_note
+msgid "Has Previous Note"
+msgstr "Ունի նախորդ նշում"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "I have read it"
+msgstr "Կարդացել եմ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_ir_attachment__id model:ir.model.fields,field_description:shift_checklist_handover.field_mail_message__id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_defaults_mixin__id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__id
+msgid "ID"
+msgstr "ID"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_exception_icon
+msgid "Icon"
+msgstr "Պատկերակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Բացառիկ գործողությունը ցույց տվող պատկերակ։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_point__message_needaction model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Եթե նշված է, նոր հաղորդագրությունները պահանջում են Ձեր ուշադրությունը։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_point__message_has_error model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Եթե նշված է, որոշ հաղորդագրություններ ունեն առաքման սխալ։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_shift__state__open
+msgid "In Progress"
+msgstr "Ընթացքի մեջ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_task__description
+msgid "Instructions shown to the person doing the task."
+msgstr "Հրահանգներ առաջադրանքը կատարողի համար։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_is_follower model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_is_follower
+msgid "Is Follower"
+msgstr "Հետևորդ է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__is_previous_acked
+msgid "Is Previous Acked"
+msgstr "Նախորդ նշումը հաստատված է"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Items are marked as missed automatically when the shift closes."
+msgstr "Հերթափոխը փակվելիս կետերն ինքնաբերաբար նշվում են որպես չկատարված։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Items of closed or cancelled shifts cannot be changed."
+msgstr "Փակված կամ չեղարկված հերթափոխերի կետերը հնարավոր չէ փոխել։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Items of closed or cancelled shifts cannot be deleted."
+msgstr "Փակված կամ չեղարկված հերթափոխերի կետերը հնարավոր չէ ջնջել։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_point__point_type__kitchen
+msgid "Kitchen"
+msgstr "Խոհանոց"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__last_shift_id
+msgid "Last Closed Shift"
+msgstr "Վերջին փակված հերթափոխ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__write_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__write_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__write_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__write_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__write_uid model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին անգամ թարմացրել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__write_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__write_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__write_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__write_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__write_date model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__write_date
+msgid "Last Updated on"
+msgstr "Վերջին անգամ թարմացվել է"
+
+#. module: shift_checklist_handover
+#: model:res.groups,name:shift_checklist_handover.group_shift_checklist_manager
+msgid "Manager"
+msgstr "Կառավարիչ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Marked as missed:"
+msgstr "Նշվել են որպես չկատարված՝"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols պատկերակ, օր.՝ checklist"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_mail_message
+msgid "Message"
+msgstr "Հաղորդագրություն"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_has_error model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_has_error
+msgid "Message Delivery error"
+msgstr "Հաղորդագրության առաքման սխալ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_ids model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_ids
+msgid "Messages"
+msgstr "Հաղորդագրություններ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_line__state__missed model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search
+msgid "Missed"
+msgstr "Չկատարված"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Իմ գործողության վերջնաժամկետ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_search
+msgid "My Points"
+msgstr "Իմ կետերը"
+
+#. module: shift_checklist_handover
+#: model:ir.actions.act_window,name:shift_checklist_handover.action_shift_checklist_point_my model:ir.actions.server,name:shift_checklist_handover.action_server_my_shift model:ir.ui.menu,name:shift_checklist_handover.menu_shift_checklist_my_shift
+msgid "My Shift"
+msgstr "Իմ հերթափոխը"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "My Shifts"
+msgstr "Իմ հերթափոխերը"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__name
+msgid "Name"
+msgstr "Անուն"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__needs_note model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__needs_note
+msgid "Needs Note"
+msgstr "Պահանջում է նշում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__needs_photo model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__needs_photo
+msgid "Needs Photo"
+msgstr "Պահանջում է լուսանկար"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__needs_previous_ack
+msgid "Needs Previous Ack"
+msgstr "Պահանջում է նախորդ նշման հաստատում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Հաջորդ գործողության վերջնաժամկետ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_summary
+msgid "Next Activity Summary"
+msgstr "Հաջորդ գործողության ամփոփում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_type_id
+msgid "Next Activity Type"
+msgstr "Հաջորդ գործողության տեսակ"
+
+#. module: shift_checklist_handover
+#: model:res.groups.privilege,placeholder:shift_checklist_handover.group_shift_checklist_privilege
+msgid "No"
+msgstr "Ոչ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_line_exceptions
+msgid "No exceptions"
+msgstr "Բացառություններ չկան"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "No handover note."
+msgstr "Հանձնման նշում չկա։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0 model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_point_my
+msgid "No shift point yet"
+msgstr "Հերթափոխի կետ դեռ չկա"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_kanban
+msgid "No shift running"
+msgstr "Ընթացիկ հերթափոխ չկա"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_shift
+msgid "No shift yet"
+msgstr "Հերթափոխ դեռ չկա"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_lines
+msgid "No tasks."
+msgstr "Առաջադրանքներ չկան։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__note model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_lines model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_form model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Note"
+msgstr "Նշում"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Note from the previous shift"
+msgstr "Նախորդ հերթափոխի նշումը"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Note or reason"
+msgstr "Նշում կամ պատճառ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Note, or the reason when you skip"
+msgstr "Նշում կամ պատճառ, եթե բաց եք թողնում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_needaction_counter model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Գործողությունների քանակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__message_has_error_counter model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__message_has_error_counter
+msgid "Number of errors"
+msgstr "Սխալների քանակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_point__message_needaction_counter model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_point__message_has_error_counter model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shift managers can change %s. Use the shift buttons instead."
+msgstr "Միայն հերթափոխի կառավարիչները կարող են փոխել հետևյալը՝ %s։ Փոխարենն օգտագործեք հերթափոխի կոճակները։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "Only shift managers can delete checklist items."
+msgstr "Միայն հերթափոխի կառավարիչները կարող են ջնջել ստուգաթերթի կետերը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shift managers can delete shifts."
+msgstr "Միայն հերթափոխի կառավարիչները կարող են ջնջել հերթափոխերը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shift managers can do this."
+msgstr "Սա կարող են անել միայն հերթափոխի կառավարիչները։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shift managers can set %s on a new shift."
+msgstr "Միայն հերթափոխի կառավարիչները կարող են նոր հերթափոխում սահմանել հետևյալը՝ %s։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shifts in progress can be closed."
+msgstr "Կարելի է փակել միայն ընթացքի մեջ գտնվող հերթափոխերը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shifts in the opening stage can be started."
+msgstr "Կարելի է սկսել միայն բացման փուլում գտնվող հերթափոխերը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shifts in the opening stage or in progress can be cancelled."
+msgstr "Կարելի է չեղարկել միայն բացման փուլում կամ ընթացքի մեջ գտնվող հերթափոխերը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Only shifts in the opening stage or in progress can be force closed."
+msgstr "Կարելի է հարկադրաբար փակել միայն բացման փուլում կամ ընթացքի մեջ գտնվող հերթափոխերը։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_form
+msgid "Open Shift"
+msgstr "Բացել հերթափոխը"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_shift
+msgid "Open a shift with \"My Shift\": its opening and closing checklists are copied from the shift point."
+msgstr "Բացեք հերթափոխ «Իմ հերթափոխը» ցանկից. դրա բացման և փակման ստուգաթերթերը պատճենվում են հերթափոխի կետից։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__opened_by_id
+msgid "Opened By"
+msgstr "Բացել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__start_at
+msgid "Opened On"
+msgstr "Բացվել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_line__phase__opening model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_shift__state__draft model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_task__phase__opening model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_kanban
+msgid "Opening"
+msgstr "Բացում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__opening_line_ids
+msgid "Opening Checklist"
+msgstr "Բացման ստուգաթերթ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__opening_progress
+msgid "Opening Progress"
+msgstr "Բացման առաջընթաց"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__opening_summary
+msgid "Opening Summary"
+msgstr "Բացման ամփոփում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__opening_task_ids model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_form
+msgid "Opening Tasks"
+msgstr "Բացման առաջադրանքներ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "Opening checklist ("
+msgstr "Բացման ստուգաթերթ ("
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_point__point_type__other
+msgid "Other"
+msgstr "Այլ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_point__user_ids
+msgid "People who work shifts at this point. Leave empty to let all Shift Checklists staff use it."
+msgstr "Այս կետում հերթափոխով աշխատող մարդիկ։ Թողեք դատարկ, որպեսզի այն կարողանա օգտագործել հերթափոխի ստուգաթերթերի ամբողջ անձնակազմը։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__phase model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__phase model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search
+msgid "Phase"
+msgstr "Փուլ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__photo model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_lines model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Photo"
+msgstr "Լուսանկար"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__previous_handover_note
+msgid "Previous Handover Note"
+msgstr "Նախորդ հանձնման նշումը"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__previous_shift_id
+msgid "Previous Shift"
+msgstr "Նախորդ հերթափոխ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_document
+msgid "Previous handover note read by"
+msgstr "Նախորդ հանձնման նշումը կարդացել են"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Print"
+msgstr "Տպել"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__user_id
+msgid "Read By"
+msgstr "Կարդացել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__ack_at
+msgid "Read On"
+msgstr "Կարդացվել է"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Read the handover note of the previous shift and click \"I have read it\" first."
+msgstr "Նախ կարդացեք նախորդ հերթափոխի հանձնման նշումը և սեղմեք «Կարդացել եմ»։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_ack__shift_id
+msgid "Reading Shift"
+msgstr "Ընթերցող հերթափոխ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__reason
+msgid "Reason"
+msgstr "Պատճառ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__name
+msgid "Reference"
+msgstr "Համար"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__require_handover_ack
+msgid "Require Handover Acknowledgement"
+msgstr "Պահանջել հանձնման հաստատում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__require_handover_note
+msgid "Require Handover Note"
+msgstr "Պահանջել հանձնման նշում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__is_required model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__is_required model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Required"
+msgstr "Պարտադիր"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.actions.act_window,help:shift_checklist_handover.action_shift_checklist_line_exceptions
+msgid "Required checklist items that were skipped or missed show up here."
+msgstr "Այստեղ երևում են ստուգաթերթի պարտադիր կետերը, որոնք բաց են թողնվել կամ չեն կատարվել։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__exception_count
+msgid "Required items that were skipped or missed."
+msgstr "Պարտադիր կետեր, որոնք բաց են թողնվել կամ չեն կատարվել։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_task__is_required
+msgid "Required tasks must be done or skipped with a reason before the shift can start or close."
+msgstr "Պարտադիր առաջադրանքները պետք է կատարել կամ բաց թողնել՝ նշելով պատճառը, նախքան հերթափոխը հնարավոր կլինի սկսել կամ փակել։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Reset"
+msgstr "Վերակայել"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__manager_id
+msgid "Responsible Manager"
+msgstr "Պատասխանատու կառավարիչ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__activity_user_id
+msgid "Responsible User"
+msgstr "Պատասխանատու օգտատեր"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "Running"
+msgstr "Ընթացիկ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__sequence model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__sequence model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__sequence
+msgid "Sequence"
+msgstr "Հերթականություն"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_shift_checklist_shift model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__shift_id
+msgid "Shift"
+msgstr "Հերթափոխ"
+
+#. module: shift_checklist_handover
+#: model:ir.actions.report,name:shift_checklist_handover.action_report_shift_checklist
+msgid "Shift Checklist"
+msgstr "Հերթափոխի ստուգաթերթ"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_shift_checklist_line
+msgid "Shift Checklist Item"
+msgstr "Հերթափոխի ստուգաթերթի կետ"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_shift_checklist_defaults_mixin
+msgid "Shift Checklist Protected Defaults"
+msgstr "Հերթափոխի ստուգաթերթի պաշտպանված լռելյայն արժեքներ"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_shift_checklist_task
+msgid "Shift Checklist Task"
+msgstr "Հերթափոխի ստուգաթերթի առաջադրանք"
+
+#. module: shift_checklist_handover
+#: model:ir.ui.menu,name:shift_checklist_handover.menu_shift_checklist_root model:res.groups.privilege,name:shift_checklist_handover.group_shift_checklist_privilege
+msgid "Shift Checklists"
+msgstr "Հերթափոխի ստուգաթերթեր"
+
+#. module: shift_checklist_handover
+#: model:ir.module.module,shortdesc:base.module_shift_checklist_handover
+msgid "Shift Checklists & Handover"
+msgstr "Հերթափոխի ստուգաթերթեր և հանձնում"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__shift_count
+msgid "Shift Count"
+msgstr "Հերթափոխերի քանակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__shift_start_at model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search
+msgid "Shift Date"
+msgstr "Հերթափոխի ամսաթիվ"
+
+#. module: shift_checklist_handover
+#: model:ir.model,name:shift_checklist_handover.model_shift_checklist_point model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__point_id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__point_id model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__point_id model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "Shift Point"
+msgstr "Հերթափոխի կետ"
+
+#. module: shift_checklist_handover
+#: model:ir.actions.act_window,name:shift_checklist_handover.action_shift_checklist_point model:ir.ui.menu,name:shift_checklist_handover.menu_shift_checklist_points
+msgid "Shift Points"
+msgstr "Հերթափոխի կետեր"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__shift_state
+msgid "Shift Status"
+msgstr "Հերթափոխի կարգավիճակ"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Shift closed."
+msgstr "Հերթափոխը փակվել է։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Shift force closed. Reason:"
+msgstr "Հերթափոխը հարկադրաբար փակվել է։ Պատճառը՝"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Shift started."
+msgstr "Հերթափոխը սկսվել է։"
+
+#. module: shift_checklist_handover
+#: model:ir.actions.act_window,name:shift_checklist_handover.action_shift_checklist_shift model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_force_close_wizard__shift_ids model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__shift_ids model:ir.ui.menu,name:shift_checklist_handover.menu_shift_checklist_shifts model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_form model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_calendar
+msgid "Shifts"
+msgstr "Հերթափոխեր"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Shifts (%s)"
+msgstr "Հերթափոխեր (%s)"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Shifts cannot be duplicated. Start a new shift instead."
+msgstr "Հերթափոխերը հնարավոր չէ կրկնօրինակել։ Փոխարենը սկսեք նոր հերթափոխ։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Skip"
+msgstr "Բաց թողնել"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_line__state__skipped model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search
+msgid "Skipped"
+msgstr "Բաց թողնված"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search
+msgid "Skipped or Missed"
+msgstr "Բաց թողնված կամ չկատարված"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__task_id
+msgid "Source Task"
+msgstr "Սկզբնական առաջադրանք"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__user_ids model:res.groups,name:shift_checklist_handover.group_shift_checklist_user
+msgid "Staff"
+msgstr "Անձնակազմ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_kanban model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "Start Shift"
+msgstr "Սկսել հերթափոխը"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__started_at
+msgid "Started On"
+msgstr "Սկսվել է"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__state
+msgid "State"
+msgstr "Կարգավիճակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__state model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_lines model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Կարգավիճակ՝ ըստ գործողությունների\n"
+"Ուշացած՝ վերջնաժամկետն արդեն անցել է\n"
+"Այսօր՝ գործողության ամսաթիվն այսօր է\n"
+"Պլանավորված՝ ապագա գործողություններ։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_point__point_type__store
+msgid "Store"
+msgstr "Խանութ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_line__name model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_task__name model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_lines model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_line_search
+msgid "Task"
+msgstr "Առաջադրանք"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__task_count
+msgid "Task Count"
+msgstr "Առաջադրանքների քանակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__task_ids model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_list
+msgid "Tasks"
+msgstr "Առաջադրանքներ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_line__point_id model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__point_id
+msgid "The company of the shift is the company of its point."
+msgstr "Հերթափոխի ընկերությունը դրա կետի ընկերությունն է։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_ack.py:0 code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "The handover note can only be acknowledged on a running shift."
+msgstr "Հանձնման նշումը կարելի է հաստատել միայն ընթացիկ հերթափոխում։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/mail_message.py:0 code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "The log of a shift and the messages of a closed shift cannot be changed."
+msgstr "Հերթափոխի գրանցամատյանը և փակված հերթափոխի հաղորդագրությունները հնարավոր չէ փոխել։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_point__require_handover_ack
+msgid "The person starting a shift must confirm they have read the previous handover note."
+msgstr "Հերթափոխը սկսողը պետք է հաստատի, որ կարդացել է նախորդ հանձնման նշումը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "The previous shift must belong to the same shift point."
+msgstr "Նախորդ հերթափոխը պետք է պատկանի նույն հերթափոխի կետին։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "The shift point %(point)s already has a shift in progress. Close or cancel it before opening a new one."
+msgstr "%(point)s հերթափոխի կետն արդեն ունի ընթացիկ հերթափոխ։ Նորը բացելուց առաջ փակեք կամ չեղարկեք այն։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_point.py:0
+msgid "The shift point %s is archived."
+msgstr "%s հերթափոխի կետն արխիվացված է։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "There is no handover note to acknowledge."
+msgstr "Հաստատելու հանձնման նշում չկա։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.constraint,message:shift_checklist_handover.constraint_shift_checklist_ack_shift_user_uniq
+msgid "This person has already acknowledged the handover note for this shift."
+msgstr "Այս մարդն արդեն հաստատել է այս հերթափոխի հանձնման նշման ընթերցումը։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_line__state__todo
+msgid "To Do"
+msgstr "Անելիք"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_point__point_type model:ir.model.fields,field_description:shift_checklist_handover.field_shift_checklist_shift__point_type model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_search
+msgid "Type"
+msgstr "Տեսակ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Գրառման բացառիկ գործողության տեսակը։"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields.selection,name:shift_checklist_handover.selection__shift_checklist_point__point_type__warehouse
+msgid "Warehouse"
+msgstr "Պահեստ"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_form
+msgid "What does the next shift need to know? Deliveries, broken equipment, open issues..."
+msgstr "Ի՞նչ պետք է իմանա հաջորդ հերթափոխը։ Առաքումներ, փչացած սարքավորումներ, չլուծված հարցեր..."
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__handover_note model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_shift__previous_handover_note
+msgid "What the next shift needs to know."
+msgstr "Ինչ պետք է իմանա հաջորդ հերթափոխը։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.report_shift_checklist_lines
+msgid "When"
+msgstr "Երբ"
+
+#. module: shift_checklist_handover
+#: model:ir.model.fields,help:shift_checklist_handover.field_shift_checklist_force_close_wizard__reason
+msgid "Why the shift is closed without finishing the checklist."
+msgstr "Ինչու է հերթափոխը փակվում առանց ստուգաթերթն ավարտելու։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_search
+msgid "With Exceptions"
+msgstr "Բացառություններով"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "Write a handover note for the next shift before closing."
+msgstr "Փակելուց առաջ գրեք հանձնման նշում հաջորդ հերթափոխի համար։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_ack.py:0 code:addons/shift_checklist_handover/models/shift_checklist_point.py:0 code:addons/shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "You are not assigned to the shift point %s."
+msgstr "Դուք նշանակված չեք %s հերթափոխի կետում։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_ack.py:0
+msgid "You can only acknowledge handover notes for yourself."
+msgstr "Դուք կարող եք հաստատել հանձնման նշումները միայն Ձեր անունից։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/shift_checklist_line.py:0
+msgid "You can only change the status, note and photo of a checklist item."
+msgstr "Դուք կարող եք փոխել միայն ստուգաթերթի կետի կարգավիճակը, նշումը և լուսանկարը։"
+
+#. module: shift_checklist_handover
+#. odoo-python
+#: code:addons/shift_checklist_handover/models/mail_message.py:0
+msgid "You can only write messages on a shift in your own name."
+msgstr "Հերթափոխում հաղորդագրություններ կարող եք գրել միայն Ձեր անունից։"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_point_form
+msgid "e.g. Front Counter"
+msgstr "օր.՝ Վաճառասեղան"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_force_close_wizard_form
+msgid "e.g. Power cut, the shop closed early"
+msgstr "օր.՝ Հոսանքի անջատում, խանութն ավելի շուտ փակվեց"
+
+#. module: shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:shift_checklist_handover.view_shift_checklist_shift_kanban
+msgid "exceptions"
+msgstr "բացառություն"

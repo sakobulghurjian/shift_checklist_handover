@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo>
+    <record id="view_shift_checklist_task_list" model="ir.ui.view">
+        <field name="name">shift.checklist.task.list</field>
+        <field name="model">shift.checklist.task</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description" optional="hide"/>
+                <field name="phase" column_invisible="context.get('default_phase')"/>
+                <field name="is_required" width="120px"/>
+                <field name="needs_note" width="150px"/>
+                <field name="needs_photo" width="180px"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shift_checklist_point_list" model="ir.ui.view">
+        <field name="name">shift.checklist.point.list</field>
+        <field name="model">shift.checklist.point</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="point_type"/>
+                <field name="manager_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="user_ids" widget="many2many_avatar_user" optional="show"/>
+                <field name="task_count" string="Tasks" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shift_checklist_point_form" model="ir.ui.view">
+        <field name="name">shift.checklist.point.form</field>
+        <field name="model">shift.checklist.point</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_or_start_shift" type="object" string="Open Shift"
+                            class="btn-primary" invisible="not id or not active"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_shifts" type="object" class="oe_stat_button" icon="history">
+                            <field name="shift_count" widget="statinfo" string="Shifts"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Front Counter"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="point_type"/>
+                            <field name="manager_id" widget="many2one_avatar_user"/>
+                            <field name="user_ids" widget="many2many_avatar_user" placeholder="All Shift Checklists staff"/>
+                        </group>
+                        <group>
+                            <field name="require_handover_note"/>
+                            <field name="require_handover_ack"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                            <field name="open_shift_id" invisible="not open_shift_id"/>
+                            <field name="last_shift_id" invisible="not last_shift_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Opening Tasks" name="opening_tasks">
+                            <field name="opening_task_ids" context="{'default_phase': 'opening'}"/>
+                        </page>
+                        <page string="Closing Tasks" name="closing_tasks">
+                            <field name="closing_task_ids" context="{'default_phase': 'closing'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_shift_checklist_point_kanban" model="ir.ui.view">
+        <field name="name">shift.checklist.point.kanban</field>
+        <field name="model">shift.checklist.point</field>
+        <field name="arch" type="xml">
+            <kanban create="0" action="action_open_or_start_shift" type="object">
+                <field name="open_shift_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <field name="name" class="fw-bold fs-4"/>
+                            <field name="point_type" widget="badge"/>
+                        </div>
+                        <div t-if="record.open_shift_id.raw_value" class="text-success">
+                            <span>Current shift: </span><field name="open_shift_id"/>
+                        </div>
+                        <div t-else="" class="text-muted">No shift running</div>
+                        <div t-if="record.last_shift_id.raw_value" class="text-muted small">
+                            <span>Last closed: </span><field name="last_shift_id"/>
+                        </div>
+                        <footer class="pt-2">
+                            <button t-if="record.open_shift_id.raw_value" name="action_open_or_start_shift"
+                                    type="object" class="btn btn-primary">Continue Shift</button>
+                            <button t-else="" name="action_open_or_start_shift" type="object"
+                                    class="btn btn-primary">Start Shift</button>
+                            <field name="manager_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_shift_checklist_point_search" model="ir.ui.view">
+        <field name="name">shift.checklist.point.search</field>
+        <field name="model">shift.checklist.point</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_ids"/>
+                <field name="manager_id"/>
+                <filter name="my_points" string="My Points" domain="[('user_ids', 'in', [uid])]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'point_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_shift_checklist_point" model="ir.actions.act_window">
+        <field name="name">Shift Points</field>
+        <field name="res_model">shift.checklist.point</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="view_shift_checklist_point_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first shift point</p>
+            <p>A shift point is a place where a team works shifts, such as a shop counter, a kitchen
+                or a warehouse. Add its opening and closing tasks; every new shift copies them.</p>
+        </field>
+    </record>
+
+    <record id="action_shift_checklist_point_my" model="ir.actions.act_window">
+        <field name="name">My Shift</field>
+        <field name="res_model">shift.checklist.point</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_shift_checklist_point_kanban"/>
+        <field name="domain">['|', ('user_ids', '=', False), ('user_ids', 'in', [uid])]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No shift point yet</p>
+            <p>Ask your manager to create a shift point and add you to its staff.</p>
+        </field>
+    </record>
+</odoo>

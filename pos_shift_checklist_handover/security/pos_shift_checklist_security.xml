@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo>
+    <!-- Every POS user works shifts: make them Shift Checklists staff. -->
+    <record id="point_of_sale.group_pos_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('shift_checklist_handover.group_shift_checklist_user'))]"/>
+    </record>
+</odoo>

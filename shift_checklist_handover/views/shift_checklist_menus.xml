@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo>
+    <menuitem id="menu_shift_checklist_root"
+        name="Shift Checklists"
+        web_icon="shift_checklist_handover,static/description/icon.png"
+        groups="shift_checklist_handover.group_shift_checklist_user"
+        sequence="60"/>
+    <menuitem id="menu_shift_checklist_my_shift"
+        name="My Shift"
+        parent="menu_shift_checklist_root"
+        action="action_server_my_shift"
+        sequence="10"/>
+    <menuitem id="menu_shift_checklist_shifts"
+        name="Shifts"
+        parent="menu_shift_checklist_root"
+        action="action_shift_checklist_shift"
+        sequence="20"/>
+    <menuitem id="menu_shift_checklist_exceptions"
+        name="Exceptions"
+        parent="menu_shift_checklist_root"
+        action="action_shift_checklist_line_exceptions"
+        groups="shift_checklist_handover.group_shift_checklist_manager"
+        sequence="30"/>
+    <menuitem id="menu_shift_checklist_config"
+        name="Configuration"
+        parent="menu_shift_checklist_root"
+        groups="shift_checklist_handover.group_shift_checklist_manager"
+        sequence="90"/>
+    <menuitem id="menu_shift_checklist_points"
+        name="Shift Points"
+        parent="menu_shift_checklist_config"
+        action="action_shift_checklist_point"
+        sequence="10"/>
+</odoo>

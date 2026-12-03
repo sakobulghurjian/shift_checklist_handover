@@ -1,0 +1,216 @@
+<!--
+Copyright (C) 2026 Yerevan Digital Co
+License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.html)
+-->
+<section class="oe_container py-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-4 font-weight-bold mb-3">Shift Checklists &amp; Handover - POS</h1>
+            <p class="lead text-muted mb-4">
+                Link a Point of Sale register to a shift checklist. The Closing Register screen shows
+                the checklist status, and you can block closing the register for ordinary users until required items are
+                done or skipped with a reason and the required handover note is written.
+            </p>
+            <div class="d-flex flex-wrap mb-3">
+                <span class="badge badge-primary mr-2 mb-2 p-2">FREE</span>
+                <span class="badge badge-light border mr-2 mb-2 p-2">Odoo 20.0</span>
+                <span class="badge badge-light border mr-2 mb-2 p-2">Point of Sale</span>
+                <span class="badge badge-light border mb-2 p-2">Shift Checklists &amp; Handover</span>
+            </div>
+        </div>
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <img src="icon.png"
+                 class="img img-fluid rounded shadow-sm"
+                 alt="Shift Checklists and Handover for Point of Sale application icon"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container py-4 text-center">
+    <img src="banner.png"
+         class="img img-fluid rounded shadow-sm"
+         alt="Odoo Point of Sale Closing Register screen with a Closing checklist not finished dialog listing open tasks, and the Shift Checklist setting with a shift point and Block closing option"/>
+</section>
+
+<section class="oe_container py-5">
+    <div class="text-center mb-4">
+        <h2 class="font-weight-bold">The register and the shift open and close together</h2>
+        <p class="lead text-muted">
+            This add-on connects <strong>Shift Checklists &amp; Handover</strong> to Point of Sale.
+            It installs automatically when both are installed.
+        </p>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="border rounded shadow-sm h-100 p-4">
+                <h3 class="h4 font-weight-bold">Opening starts the shift</h3>
+                <p class="text-muted mb-0">
+                    When a cashier opens a register that is linked to a shift point, the running
+                    shift of that point is linked to the POS session, or a new shift is started.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="border rounded shadow-sm h-100 p-4">
+                <h3 class="h4 font-weight-bold">Status when closing</h3>
+                <p class="text-muted mb-0">
+                    The Closing Register screen shows "Shift checklist: x/y done" (opening and
+                    closing items), the required items still open, warns when the handover note is
+                    missing, and has a button to open the checklist.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="border rounded shadow-sm h-100 p-4">
+                <h3 class="h4 font-weight-bold">Optional closing block</h3>
+                <p class="text-muted mb-0">
+                    With <strong>Block closing</strong> on, ordinary users cannot close the
+                    register while a required checklist item is neither done nor skipped with a
+                    reason, or the required handover note is missing. The check runs in the POS
+                    screen and again on the server. A shift manager can force close or cancel the shift,
+                    and changing the setting while the register is open is logged on its session.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="border rounded shadow-sm h-100 p-4">
+                <h3 class="h4 font-weight-bold">Closing ends the shift</h3>
+                <p class="text-muted mb-0">
+                    When the register is closed, the linked shift is closed too, and items still to do
+                    are marked as missed. Required ones show up in Exceptions. A shift that no
+                    longer matches the register's shift point stays open.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="border rounded shadow-sm h-100 p-4">
+                <h3 class="h4 font-weight-bold">Cash on the shift</h3>
+                <p class="text-muted mb-0">
+                    The shift keeps the cash counted at the opening, the expected cash, the cash counted in the
+                    Closing Register screen and the difference. It uses Odoo's own cash count, so
+                    nobody counts twice.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="border rounded shadow-sm h-100 p-4">
+                <h3 class="h4 font-weight-bold">Linked both ways</h3>
+                <p class="text-muted mb-0">
+                    The POS session has a button to its shift checklist and the shift has a button
+                    to its POS session. The shift's chatter records the link, and both chatters record the closing. The PDF shift
+                    report adds a Point of Sale cash block.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container py-5">
+    <div class="text-center mb-4">
+        <h2 class="font-weight-bold">See it in Odoo</h2>
+        <p class="lead text-muted">
+            The screenshots use the fictional "Harbor Street Bakery" from the demo data.
+        </p>
+    </div>
+    <div class="mb-5">
+        <img src="images/04_pos_closing_checklist_status.png"
+             class="img img-fluid rounded shadow-sm border"
+             alt="Odoo Point of Sale Closing Register screen with a yellow box above the closing note reading Closing checklist 3/5 done, handover note missing, and an Open checklist button"/>
+        <h3 class="h4 font-weight-bold text-center mt-3">Checklist status in the Closing Register screen</h3>
+        <p class="text-muted text-center">
+            Before counting the cash, the cashier sees how many opening and closing items are done,
+            how many required items are still open, and whether the handover note is missing. "Open checklist" opens the shift in a new tab.
+        </p>
+    </div>
+    <div class="mb-5">
+        <img src="images/04b_pos_closing_blocked.png"
+             class="img img-fluid rounded shadow-sm border"
+             alt="Closing checklist not finished dialog in Odoo Point of Sale listing Count the cash drawer, Lock front door and Handover note for the next shift, with Open checklist and Close buttons"/>
+        <h3 class="h4 font-weight-bold text-center mt-3">Open items are listed before closing</h3>
+        <p class="text-muted text-center">
+            With the block on, Close Register lists the required items that are still open and the
+            missing handover note. A POS user who is not on the shift sees only how many items are
+            open, not the checklist itself.
+        </p>
+    </div>
+    <div class="mb-5">
+        <img src="images/08_pos_settings_shift_checklist.png"
+             class="img img-fluid rounded shadow-sm border"
+             alt="Odoo Point of Sale settings with the Shift Checklist setting, a Shift Point field set to Front Counter and the Block closing checkbox"/>
+        <h3 class="h4 font-weight-bold text-center mt-3">One setting per register</h3>
+        <p class="text-muted text-center mb-0">
+            In the Point of Sale settings, choose the shift point of the register and decide whether
+            closing is blocked. The block is off by default.
+        </p>
+    </div>
+</section>
+
+<section class="oe_container py-5 bg-light rounded">
+    <div class="row px-3">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <h2 class="h3 font-weight-bold">Configuration</h2>
+            <ol class="pl-4 text-muted mb-0">
+                <li class="mb-2">Create the shift point and its tasks in
+                    <strong>Shift Checklists &gt; Configuration &gt; Shift Points</strong>.</li>
+                <li class="mb-2">Go to <strong>Point of Sale &gt; Configuration &gt; Settings</strong>,
+                    select the register, and in <strong>Shift Checklist</strong> choose the
+                    <strong>Shift Point</strong>.</li>
+                <li class="mb-2">Tick <strong>Block closing</strong> if ordinary users may only close the
+                    register once required items are done or skipped with a reason and the required
+                    handover note is written. A point with the block on is used by one register
+                    only. Save.</li>
+                <li>Open the register: the shift starts with it.</li>
+            </ol>
+        </div>
+        <div class="col-md-6">
+            <h2 class="h3 font-weight-bold">Access</h2>
+            <ul class="pl-4 text-muted mb-0">
+                <li class="mb-2">Every Point of Sale user also gets the <strong>Shift Checklists Staff</strong> right.</li>
+                <li class="mb-2">The cashier who opened the register may work on its shift while the
+                    session is open, even if not on the shift point's staff list.</li>
+                <li class="mb-2">Only Point of Sale administrators and shift managers can change the
+                    Shift Checklist settings of a register.</li>
+                <li>A shift manager can force close or cancel the linked shift so the register can
+                    close. If no valid shift is linked, a Point of Sale administrator or shift manager
+                    can close the register. Both are logged.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container py-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <h2 class="h3 font-weight-bold">Requirements and compatibility</h2>
+            <ul class="pl-4 text-muted mb-0">
+                <li class="mb-2">Odoo 20.0. Uses Community modules only and has been tested on
+                    Odoo 20.0 Community. Earlier Odoo versions are not supported.</li>
+                <li class="mb-2"><strong>Shift Checklists &amp; Handover</strong> (<code>shift_checklist_handover</code>,
+                    free) and Point of Sale</li>
+                <li>No external Python dependencies</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h2 class="h3 font-weight-bold">Good to know</h2>
+            <ul class="pl-4 text-muted mb-0">
+                <li class="mb-2">Translated into Armenian, Dutch, French, German, Italian, Russian and Spanish
+                    (machine-made translations). Odoo 20.0 does not include Armenian:
+                    import <code>i18n/hy.po</code> as described in the README.</li>
+                <li class="mb-2">Registers without a shift point close exactly as before.</li>
+                <li>Not in this version: showing the handover note in the POS opening screen and
+                    blocking the opening of the register.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container py-5 text-center bg-light rounded">
+    <h2 class="font-weight-bold">Built and supported by Yerevan Digital Co</h2>
+    <p class="lead text-muted">
+        Questions or help with setup? Contact
+        <a href="mailto:info@yerevandigital.com">info@yerevandigital.com</a>
+        or visit <a href="https://yerevandigital.com/">yerevandigital.com</a>.
+    </p>
+    <p class="h3 font-weight-bold mb-3">FREE</p>
+    <p class="text-muted mb-0">Licensed under LGPL-3.0 or later.</p>
+</section>

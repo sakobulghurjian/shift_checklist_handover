@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo noupdate="1">
+    <!-- Sequence of the main company; other companies get their own sequence
+         automatically when their first shift is created. -->
+    <record id="seq_shift_checklist_shift" model="ir.sequence">
+        <field name="name">Shifts</field>
+        <field name="code">shift.checklist.shift</field>
+        <field name="prefix">SH/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+</odoo>

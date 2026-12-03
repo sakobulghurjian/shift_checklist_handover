@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo>
+    <record id="action_report_shift_checklist" model="ir.actions.report">
+        <field name="name">Shift Checklist</field>
+        <field name="model">shift.checklist.shift</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">shift_checklist_handover.report_shift_checklist</field>
+        <field name="print_report_name">'Shift Checklist - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_shift_checklist_shift"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_shift_checklist_lines">
+        <table class="table table-sm o_main_table mb-4">
+            <thead>
+                <tr>
+                    <th class="text-start">Task</th>
+                    <th class="text-start">Status</th>
+                    <th class="text-start">Note</th>
+                    <th class="text-start">By</th>
+                    <th class="text-start">When</th>
+                    <th class="text-start">Photo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="lines" t-as="line">
+                    <td>
+                        <span t-field="line.name"/>
+                        <span t-if="line.is_required" class="text-muted"> *</span>
+                    </td>
+                    <td><span t-field="line.state"/></td>
+                    <td><span t-field="line.note"/></td>
+                    <td><span t-field="line.done_by_id"/></td>
+                    <td><span t-field="line.done_at"/></td>
+                    <td>
+                        <img t-if="line.photo" t-att-src="image_data_uri(line.photo)" style="max-height: 60px; max-width: 90px;" alt="Photo"/>
+                    </td>
+                </tr>
+                <tr t-if="not lines">
+                    <td colspan="6" class="text-muted">No tasks.</td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="report_shift_checklist_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>
+                    <span>Shift</span>
+                    <span t-field="o.name"/>
+                </h2>
+                <div id="sch_informations" class="row mb-3">
+                    <div class="col-6">
+                        <p class="m-0"><strong>Shift point: </strong><span t-field="o.point_id"/></p>
+                        <p class="m-0"><strong>Status: </strong><span t-field="o.state"/></p>
+                        <p class="m-0"><strong>Exceptions: </strong><span t-field="o.exception_count"/></p>
+                    </div>
+                    <div class="col-6">
+                        <p class="m-0"><strong>Opened: </strong><span t-field="o.start_at"/> - <span t-field="o.opened_by_id"/></p>
+                        <p t-if="o.started_at" class="m-0"><strong>Started: </strong><span t-field="o.started_at"/></p>
+                        <p t-if="o.stop_at" class="m-0"><strong>Closed: </strong><span t-field="o.stop_at"/> - <span t-field="o.closed_by_id"/></p>
+                    </div>
+                </div>
+                <div id="sch_extra_blocks"/>
+                <h4>Opening checklist (<span t-field="o.opening_summary"/>)</h4>
+                <t t-set="lines" t-value="o.line_ids.filtered(lambda line: line.phase == 'opening')"/>
+                <t t-call="shift_checklist_handover.report_shift_checklist_lines"/>
+                <h4>Closing checklist (<span t-field="o.closing_summary"/>)</h4>
+                <t t-set="lines" t-value="o.line_ids.filtered(lambda line: line.phase == 'closing')"/>
+                <t t-call="shift_checklist_handover.report_shift_checklist_lines"/>
+                <p class="text-muted small">* Required task</p>
+                <h4>Handover note</h4>
+                <div id="sch_handover_note" class="mb-4">
+                    <div t-if="o.handover_note" t-field="o.handover_note"/>
+                    <p t-else="" class="text-muted">No handover note.</p>
+                </div>
+                <t t-if="o.ack_ids">
+                    <h4>Previous handover note read by</h4>
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr t-foreach="o.ack_ids" t-as="ack">
+                                <td><span t-field="ack.user_id"/></td>
+                                <td><span t-field="ack.ack_at"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_shift_checklist">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="shift_checklist_handover.report_shift_checklist_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

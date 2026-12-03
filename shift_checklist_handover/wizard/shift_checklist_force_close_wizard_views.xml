@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo>
+    <record id="view_shift_checklist_force_close_wizard_form" model="ir.ui.view">
+        <field name="name">shift.checklist.force.close.wizard.form</field>
+        <field name="model">shift.checklist.force.close.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Every open checklist item will be marked as missed and the reason is logged on the shift.</p>
+                <field name="shift_ids" invisible="1"/>
+                <group>
+                    <field name="reason" placeholder="e.g. Power cut, the shop closed early"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Force Close" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo>
+    <!-- The demo "Bakery Shop" register runs the shifts of the Harbor Street Bakery
+         front counter, and cannot be closed before its checklist is done. The register
+         is created at runtime by point_of_sale, so link it only when it exists. -->
+    <function model="pos.config" name="_sch_demo_link_bakery"/>
+</odoo>

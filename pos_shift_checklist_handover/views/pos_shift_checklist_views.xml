@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<odoo>
+    <record id="res_config_settings_view_form_shift_checklist" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.pos.shift.checklist</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="set_maximum_difference" position="after">
+                <setting id="sch_shift_checklist" string="Shift Checklist"
+                         help="Opening the register starts the shift of this point; closing the register closes it.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="pos_sch_point_id" string="Shift Point" class="col-lg-4 o_light_label"/>
+                            <field name="pos_sch_point_id" options="{'no_create': True}"/>
+                        </div>
+                        <div class="row" invisible="not pos_sch_point_id">
+                            <label for="pos_sch_block_closing" string="Block closing" class="col-lg-4 o_light_label"/>
+                            <field name="pos_sch_block_closing" class="w-auto"/>
+                        </div>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+
+    <record id="view_pos_session_form_shift_checklist" model="ir.ui.view">
+        <field name="name">pos.session.form.inherit.shift.checklist</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_sch_open_shift" type="object" class="oe_stat_button" icon="checklist"
+                        invisible="not sch_shift_id"
+                        groups="shift_checklist_handover.group_shift_checklist_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Shift Checklist</span>
+                        <field name="sch_shift_id" readonly="1" class="o_stat_value"/>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="view_shift_checklist_shift_form_pos" model="ir.ui.view">
+        <field name="name">shift.checklist.shift.form.inherit.pos</field>
+        <field name="model">shift.checklist.shift</field>
+        <field name="inherit_id" ref="shift_checklist_handover.view_shift_checklist_shift_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_pos_session" type="object" class="oe_stat_button" icon="payments"
+                        invisible="not pos_session_id" groups="point_of_sale.group_pos_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">POS Session</span>
+                        <field name="pos_session_name" class="o_stat_value"/>
+                    </div>
+                </button>
+            </div>
+            <notebook position="before">
+                <group name="pos_cash" string="Point of Sale" invisible="not pos_session_id">
+                    <group>
+                        <field name="pos_session_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="sch_cash_captured" invisible="1"/>
+                        <field name="pos_config_name"/>
+                        <field name="pos_session_name"/>
+                        <field name="sch_cash_opening_captured" invisible="1"/>
+                        <field name="sch_cash_opening" invisible="not sch_cash_opening_captured"/>
+                    </group>
+                    <group invisible="not sch_cash_captured">
+                        <field name="sch_cash_expected"/>
+                        <field name="sch_cash_counted"/>
+                        <field name="sch_cash_difference" decoration-danger="sch_cash_difference != 0"/>
+                    </group>
+                </group>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="view_shift_checklist_shift_list_pos" model="ir.ui.view">
+        <field name="name">shift.checklist.shift.list.inherit.pos</field>
+        <field name="model">shift.checklist.shift</field>
+        <field name="inherit_id" ref="shift_checklist_handover.view_shift_checklist_shift_list"/>
+        <field name="arch" type="xml">
+            <field name="exception_count" position="after">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="pos_config_name" optional="hide"/>
+                <field name="sch_cash_difference" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <template id="report_shift_checklist_document_pos" inherit_id="shift_checklist_handover.report_shift_checklist_document">
+        <xpath expr="//div[@id='sch_extra_blocks']" position="inside">
+            <div t-if="o.pos_session_id" id="sch_pos_cash" class="mb-4">
+                <h4>Point of Sale</h4>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr>
+                            <td><strong>Register</strong></td>
+                            <td><span t-field="o.pos_config_name"/> (<span t-field="o.pos_session_name"/>)</td>
+                        </tr>
+                        <tr t-if="o.sch_cash_opening_captured">
+                            <td><strong>Opening cash</strong></td>
+                            <td><span t-field="o.sch_cash_opening"/></td>
+                        </tr>
+                        <t t-if="o.sch_cash_captured">
+                            <tr>
+                                <td><strong>Expected cash</strong></td>
+                                <td><span t-field="o.sch_cash_expected"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Counted cash</strong></td>
+                                <td><span t-field="o.sch_cash_counted"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Difference</strong></td>
+                                <td><span t-field="o.sch_cash_difference"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+</odoo>

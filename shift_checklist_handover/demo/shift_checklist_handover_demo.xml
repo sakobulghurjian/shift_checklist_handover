@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Yerevan Digital Co
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html) -->
+<!-- Fictional "Harbor Street Bakery": three shift points, their tasks, and shifts
+     in every state, created through the real workflow. -->
+<odoo>
+    <!-- People -->
+    <record id="demo_user_mila" model="res.users">
+        <field name="name">Mila Hart</field>
+        <field name="login">mila.hart@example.com</field>
+        <field name="email">mila.hart@example.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('group_shift_checklist_user'))]"/>
+        <field name="tz">Europe/Amsterdam</field>
+    </record>
+    <record id="demo_user_owen" model="res.users">
+        <field name="name">Owen Clarke</field>
+        <field name="login">owen.clarke@example.com</field>
+        <field name="email">owen.clarke@example.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('group_shift_checklist_manager'))]"/>
+        <field name="tz">Europe/Amsterdam</field>
+    </record>
+    <record id="base.user_demo" model="res.users">
+        <field name="group_ids" eval="[(4, ref('group_shift_checklist_user'))]"/>
+    </record>
+    <record id="base.user_admin" model="res.users">
+        <field name="group_ids" eval="[(4, ref('group_shift_checklist_manager'))]"/>
+    </record>
+
+    <!-- Shift points -->
+    <record id="demo_point_front_counter" model="shift.checklist.point">
+        <field name="name">Front Counter</field>
+        <field name="sequence">10</field>
+        <field name="point_type">store</field>
+        <field name="manager_id" ref="demo_user_owen"/>
+        <field name="user_ids" eval="[(4, ref('demo_user_mila')), (4, ref('base.user_demo'))]"/>
+    </record>
+    <record id="demo_point_kitchen" model="shift.checklist.point">
+        <field name="name">Kitchen</field>
+        <field name="sequence">20</field>
+        <field name="point_type">kitchen</field>
+        <field name="manager_id" ref="demo_user_owen"/>
+    </record>
+    <record id="demo_point_storage" model="shift.checklist.point">
+        <field name="name">Storage Room</field>
+        <field name="sequence">30</field>
+        <field name="point_type">warehouse</field>
+        <field name="manager_id" ref="demo_user_owen"/>
+        <field name="require_handover_ack" eval="False"/>
+        <field name="user_ids" eval="[(4, ref('demo_user_mila')), (4, ref('demo_user_owen'))]"/>
+    </record>
+
+    <!-- Front Counter tasks -->
+    <record id="demo_task_fc_unlock" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">opening</field>
+        <field name="sequence">10</field>
+        <field name="name">Unlock front door and switch on the lights</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_fc_float" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">opening</field>
+        <field name="sequence">20</field>
+        <field name="name">Count float and log in POS</field>
+        <field name="description">Count the cash float and write the amount in the note.</field>
+        <field name="is_required" eval="True"/>
+        <field name="needs_note" eval="True"/>
+    </record>
+    <record id="demo_task_fc_display" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">opening</field>
+        <field name="sequence">30</field>
+        <field name="name">Fill the bread and pastry display</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_fc_wipe" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">opening</field>
+        <field name="sequence">40</field>
+        <field name="name">Wipe counter and card terminal</field>
+        <field name="is_required" eval="False"/>
+    </record>
+    <record id="demo_task_fc_cash" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">closing</field>
+        <field name="sequence">10</field>
+        <field name="name">Count the cash drawer</field>
+        <field name="description">Write the counted amount in the note.</field>
+        <field name="is_required" eval="True"/>
+        <field name="needs_note" eval="True"/>
+    </record>
+    <record id="demo_task_fc_coffee" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">closing</field>
+        <field name="sequence">20</field>
+        <field name="name">Clean the coffee machine</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_fc_dayold" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">closing</field>
+        <field name="sequence">30</field>
+        <field name="name">Move unsold bread to the day-old shelf</field>
+        <field name="is_required" eval="False"/>
+    </record>
+    <record id="demo_task_fc_lock" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="phase">closing</field>
+        <field name="sequence">40</field>
+        <field name="name">Lock front door</field>
+        <field name="is_required" eval="True"/>
+    </record>
+
+    <!-- Kitchen tasks -->
+    <record id="demo_task_k_fridge" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">opening</field>
+        <field name="sequence">10</field>
+        <field name="name">Fridge temperature check (photo)</field>
+        <field name="description">Take a photo of the fridge thermometer. It must show 5 °C or less.</field>
+        <field name="is_required" eval="False"/>
+        <field name="needs_photo" eval="True"/>
+    </record>
+    <record id="demo_task_k_freezer" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">opening</field>
+        <field name="sequence">20</field>
+        <field name="name">Freezer temperature check</field>
+        <field name="description">Write the temperature in the note. It must be -18 °C or colder.</field>
+        <field name="is_required" eval="True"/>
+        <field name="needs_note" eval="True"/>
+    </record>
+    <record id="demo_task_k_ovens" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">opening</field>
+        <field name="sequence">30</field>
+        <field name="name">Switch on ovens and proofer</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_k_stock" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">opening</field>
+        <field name="sequence">40</field>
+        <field name="name">Check flour and butter stock</field>
+        <field name="is_required" eval="False"/>
+    </record>
+    <record id="demo_task_k_fryer" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">closing</field>
+        <field name="sequence">10</field>
+        <field name="name">Clean fryer</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_k_oil" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">closing</field>
+        <field name="sequence">20</field>
+        <field name="name">Change fryer oil if dark</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_k_floor" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">closing</field>
+        <field name="sequence">30</field>
+        <field name="name">Mop the kitchen floor</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_k_backdoor" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="phase">closing</field>
+        <field name="sequence">40</field>
+        <field name="name">Lock back door</field>
+        <field name="is_required" eval="True"/>
+    </record>
+
+    <!-- Storage Room tasks -->
+    <record id="demo_task_s_deliveries" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_storage"/>
+        <field name="phase">opening</field>
+        <field name="sequence">10</field>
+        <field name="name">Check today's delivery schedule</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_s_pests" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_storage"/>
+        <field name="phase">opening</field>
+        <field name="sequence">20</field>
+        <field name="name">Inspect for pests and damaged sacks</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_s_dry" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_storage"/>
+        <field name="phase">opening</field>
+        <field name="sequence">30</field>
+        <field name="name">Check the room is dry</field>
+        <field name="is_required" eval="False"/>
+    </record>
+    <record id="demo_task_s_fifo" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_storage"/>
+        <field name="phase">closing</field>
+        <field name="sequence">10</field>
+        <field name="name">Rotate stock (first in, first out)</field>
+        <field name="is_required" eval="True"/>
+    </record>
+    <record id="demo_task_s_waste" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_storage"/>
+        <field name="phase">closing</field>
+        <field name="sequence">20</field>
+        <field name="name">Record waste</field>
+        <field name="description">Write what was thrown away in the note.</field>
+        <field name="is_required" eval="False"/>
+        <field name="needs_note" eval="True"/>
+    </record>
+    <record id="demo_task_s_shutter" model="shift.checklist.task">
+        <field name="point_id" ref="demo_point_storage"/>
+        <field name="phase">closing</field>
+        <field name="sequence">30</field>
+        <field name="name">Close the roller shutter</field>
+        <field name="is_required" eval="True"/>
+    </record>
+
+    <!-- Kitchen, two days ago: closed, the fryer oil change was skipped. -->
+    <record id="demo_shift_kitchen_closed" model="shift.checklist.shift">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="opened_by_id" ref="demo_user_mila"/>
+    </record>
+    <function model="shift.checklist.shift" name="_sch_demo_play" eval="[ref('demo_shift_kitchen_closed'), {
+        'user': 'shift_checklist_handover.demo_user_mila',
+        'hours_ago': 50,
+        'duration': 10,
+        'lines': {
+            'shift_checklist_handover.demo_task_k_freezer': ['done', '-19 °C'],
+            'shift_checklist_handover.demo_task_k_ovens': ['done', False],
+            'shift_checklist_handover.demo_task_k_stock': ['done', 'Enough butter until Friday.'],
+            'shift_checklist_handover.demo_task_k_fryer': ['done', False],
+            'shift_checklist_handover.demo_task_k_oil': ['skipped', 'Fryer oil delivery late'],
+            'shift_checklist_handover.demo_task_k_floor': ['done', False],
+            'shift_checklist_handover.demo_task_k_backdoor': ['done', False],
+        },
+        'start': True,
+        'handover_note': '&lt;p&gt;Fryer oil delivery is expected tomorrow before 8:00. Change the oil first thing.&lt;/p&gt;',
+        'close': True,
+    }]"/>
+
+    <!-- Kitchen, today: still opening, the handover note is not read yet. -->
+    <record id="demo_shift_kitchen_draft" model="shift.checklist.shift">
+        <field name="point_id" ref="demo_point_kitchen"/>
+        <field name="opened_by_id" ref="base.user_demo"/>
+    </record>
+    <function model="shift.checklist.shift" name="_sch_demo_play" eval="[ref('demo_shift_kitchen_draft'), {
+        'user': 'base.user_demo',
+        'hours_ago': 1,
+        'lines': {
+            'shift_checklist_handover.demo_task_k_ovens': ['done', False],
+            'shift_checklist_handover.demo_task_k_freezer': ['done', '-20 °C'],
+        },
+    }]"/>
+
+    <!-- Front Counter, yesterday: closed with everything done. -->
+    <record id="demo_shift_counter_closed" model="shift.checklist.shift">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="opened_by_id" ref="demo_user_mila"/>
+    </record>
+    <function model="shift.checklist.shift" name="_sch_demo_play" eval="[ref('demo_shift_counter_closed'), {
+        'user': 'shift_checklist_handover.demo_user_mila',
+        'hours_ago': 27,
+        'duration': 9,
+        'lines': {
+            'shift_checklist_handover.demo_task_fc_unlock': ['done', False],
+            'shift_checklist_handover.demo_task_fc_float': ['done', 'Float 150.00 counted'],
+            'shift_checklist_handover.demo_task_fc_display': ['done', False],
+            'shift_checklist_handover.demo_task_fc_wipe': ['done', False],
+            'shift_checklist_handover.demo_task_fc_cash': ['done', '612.40 in the drawer, matches the POS'],
+            'shift_checklist_handover.demo_task_fc_coffee': ['done', False],
+            'shift_checklist_handover.demo_task_fc_dayold': ['done', False],
+            'shift_checklist_handover.demo_task_fc_lock': ['done', False],
+        },
+        'start': True,
+        'handover_note': '&lt;p&gt;The card terminal is slow after 18:00; restart it if a payment hangs.&lt;/p&gt;&lt;p&gt;Six sourdough loaves are reserved for a pick-up at 9:00 (name on the bag).&lt;/p&gt;',
+        'close': True,
+    }]"/>
+
+    <!-- Front Counter, today: in progress, half of the closing checklist done. -->
+    <record id="demo_shift_counter_open" model="shift.checklist.shift">
+        <field name="point_id" ref="demo_point_front_counter"/>
+        <field name="opened_by_id" ref="demo_user_mila"/>
+    </record>
+    <function model="shift.checklist.shift" name="_sch_demo_play" eval="[ref('demo_shift_counter_open'), {
+        'user': 'shift_checklist_handover.demo_user_mila',
+        'hours_ago': 5,
+        'ack': True,
+        'lines': {
+            'shift_checklist_handover.demo_task_fc_unlock': ['done', False],
+            'shift_checklist_handover.demo_task_fc_float': ['done', 'Float 150.00 counted'],
+            'shift_checklist_handover.demo_task_fc_display': ['done', False],
+            'shift_checklist_handover.demo_task_fc_coffee': ['done', False],
+            'shift_checklist_handover.demo_task_fc_dayold': ['done', False],
+        },
+        'start': True,
+    }]"/>
+
+    <!-- Storage Room, three days ago: opened by mistake and cancelled by the manager. -->
+    <record id="demo_shift_storage_cancel" model="shift.checklist.shift">
+        <field name="point_id" ref="demo_point_storage"/>
+        <field name="opened_by_id" ref="demo_user_mila"/>
+    </record>
+    <function model="shift.checklist.shift" name="_sch_demo_play" eval="[ref('demo_shift_storage_cancel'), {
+        'user': 'shift_checklist_handover.demo_user_mila',
+        'hours_ago': 75,
+        'lines': {
+            'shift_checklist_handover.demo_task_s_deliveries': ['done', False],
+        },
+        'cancel': 'shift_checklist_handover.demo_user_owen',
+    }]"/>
+</odoo>

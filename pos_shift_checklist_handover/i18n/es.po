@@ -1,0 +1,442 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_shift_checklist_handover
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 23:24+0000\n"
+"PO-Revision-Date: 2026-12-01 23:24+0000\n"
+"Last-Translator: Yerevan Digital Co\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.module.module,description:base.module_pos_shift_checklist_handover
+msgid ""
+"\n"
+"Shift Checklists & Handover - POS for Odoo 20.0. Uses Community modules only and has\n"
+"been tested on Odoo 20.0 Community.\n"
+"\n"
+"Point of Sale add-on of Shift Checklists & Handover; installs automatically\n"
+"when both are installed. Opening a register linked to a shift point starts or\n"
+"joins that point's shift. The Closing Register screen shows the checklist\n"
+"status and, if enabled, ordinary users cannot close the register until required\n"
+"items are done or skipped with a reason and the required handover note is\n"
+"written. A shift manager can force close or cancel the shift, and changing the\n"
+"setting while the register is open is logged on its session. Closing the\n"
+"register closes the shift and stores the opening, expected and counted cash and\n"
+"the difference from Odoo's own counts.\n"
+msgstr ""
+"\n"
+"Listas de control de turno y relevo - TPV para Odoo 20.0. Solo utiliza módulos Community\n"
+"y se ha probado en Odoo 20.0 Community.\n"
+"\n"
+"Complemento de Listas de control de turno y relevo para el punto de venta; se instala\n"
+"automáticamente cuando ambos están instalados. Al abrir una caja vinculada a un punto de\n"
+"turno se inicia el turno de ese punto o se une a él. La pantalla Cierre de caja muestra\n"
+"el estado de la lista de control y, si está activado, los usuarios normales no pueden\n"
+"cerrar la caja hasta que los elementos obligatorios se completen u omitan con un motivo\n"
+"y se escriba la nota de relevo requerida; un gerente de turno puede forzar el\n"
+"cierre del turno o cancelarlo, y el cambio del ajuste con la caja abierta se registra en\n"
+"su sesión. Al cerrar la caja se cierra el turno y se guardan el efectivo de apertura, el\n"
+"esperado y el contado y la diferencia de los recuentos del propio Odoo.\n"
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.xml:0
+msgid ", handover note missing"
+msgstr ", falta la nota de relevo"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "- Handover note for the next shift"
+msgstr "- Nota de relevo para el siguiente turno"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.view_shift_checklist_shift_form_pos
+msgid "<span class=\"o_stat_text\">POS Session</span>"
+msgstr "<span class=\"o_stat_text\">Sesión de TPV</span>"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.view_pos_session_form_shift_checklist
+msgid "<span class=\"o_stat_text\">Shift Checklist</span>"
+msgstr "<span class=\"o_stat_text\">Lista de control de turno</span>"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.report_shift_checklist_document_pos
+msgid "<strong>Counted cash</strong>"
+msgstr "<strong>Efectivo contado</strong>"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.report_shift_checklist_document_pos
+msgid "<strong>Difference</strong>"
+msgstr "<strong>Diferencia</strong>"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.report_shift_checklist_document_pos
+msgid "<strong>Expected cash</strong>"
+msgstr "<strong>Efectivo esperado</strong>"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.report_shift_checklist_document_pos
+msgid "<strong>Opening cash</strong>"
+msgstr "<strong>Efectivo de apertura</strong>"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.report_shift_checklist_document_pos
+msgid "<strong>Register</strong>"
+msgstr "<strong>Caja</strong>"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "A POS session with a shift checklist cannot be moved to another register."
+msgstr "Una sesión de TPV con lista de control de turno no se puede mover a otra caja."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "A POS session with a shift checklist cannot be reopened."
+msgstr "Una sesión de TPV con lista de control de turno no se puede volver a abrir."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,help:pos_shift_checklist_handover.field_shift_checklist_shift__pos_config_name
+msgid "An internal identification of the point of sale."
+msgstr "Una identificación interna del punto de venta."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_pos_config__sch_block_closing model:ir.model.fields,field_description:pos_shift_checklist_handover.field_res_config_settings__pos_sch_block_closing
+msgid "Block Closing Until Required Items Are Handled"
+msgstr "Bloquear el cierre hasta gestionar los elementos obligatorios"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.res_config_settings_view_form_shift_checklist
+msgid "Block closing"
+msgstr "Bloquear el cierre"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_captured
+msgid "Cash Count Captured"
+msgstr "Recuento de efectivo registrado"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_difference
+msgid "Cash Difference"
+msgstr "Diferencia de efectivo"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,help:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_opening
+msgid "Cash counted in the drawer when the register was opened."
+msgstr "Efectivo contado en el cajón al abrir la caja."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,help:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_counted
+msgid "Cash counted when the register was closed."
+msgstr "Efectivo contado al cerrar la caja."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,help:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_expected
+msgid "Cash the POS expected in the drawer when the register was closed."
+msgstr "Efectivo que el TPV esperaba en el cajón al cerrar la caja."
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.js:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Closed automatically with POS session %s before the checklist was finished."
+msgstr "Cerrado automáticamente con la sesión de TPV %s antes de terminar la lista de control."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Closed together with POS session %s."
+msgstr "Cerrado junto con la sesión de TPV %s."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model,name:pos_shift_checklist_handover.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_counted
+msgid "Counted Cash"
+msgstr "Efectivo contado"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_pos_config__display_name model:ir.model.fields,field_description:pos_shift_checklist_handover.field_pos_session__display_name model:ir.model.fields,field_description:pos_shift_checklist_handover.field_res_config_settings__display_name model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_expected
+msgid "Expected Cash"
+msgstr "Efectivo esperado"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid ""
+"Finish the shift checklist %(shift)s before closing the register:\n"
+"%(items)s"
+msgstr ""
+"Complete la lista de control de turno %(shift)s antes de cerrar la caja:\n"
+"%(items)s"
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.js:0
+msgid ""
+"Finish these items of shift %(shift)s before closing the register:\n"
+"%(items)s"
+msgstr ""
+"Complete estos elementos del turno %(shift)s antes de cerrar la caja:\n"
+"%(items)s"
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.js:0
+msgid "Handover note for the next shift"
+msgstr "Nota de relevo para el siguiente turno"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_pos_config__id model:ir.model.fields,field_description:pos_shift_checklist_handover.field_pos_session__id model:ir.model.fields,field_description:pos_shift_checklist_handover.field_res_config_settings__id model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.module.module,summary:base.module_pos_shift_checklist_handover
+msgid "Link a POS register to a shift checklist: show its status when closing, optionally block closing until required items are handled, and keep the cash count on the shift."
+msgstr "Vincule una caja a una lista de control de turno: muestre su estado al cerrar, bloquee opcionalmente el cierre hasta que se gestionen los elementos obligatorios y guarde el recuento de efectivo en el turno."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Linked to POS session %s."
+msgstr "Vinculado a la sesión de TPV %s."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_config.py:0
+msgid "Only Point of Sale administrators or shift managers can change the shift checklist settings."
+msgstr "Solo los administradores del punto de venta o los gerentes de turno pueden modificar los ajustes de la lista de control de turno."
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.js:0 code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.xml:0
+msgid "Open checklist"
+msgstr "Abrir lista de control"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_opening
+msgid "Opening Cash"
+msgstr "Efectivo de apertura"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__sch_cash_opening_captured
+msgid "Opening Cash Captured"
+msgstr "Efectivo de apertura registrado"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.res_config_settings_view_form_shift_checklist
+msgid "Opening the register starts the shift of this point; closing the register closes it."
+msgstr "Al abrir la caja se inicia el turno de este punto; al cerrar la caja se cierra el turno."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,help:pos_shift_checklist_handover.field_pos_config__sch_point_id model:ir.model.fields,help:pos_shift_checklist_handover.field_res_config_settings__pos_sch_point_id
+msgid "Opening this POS links (or starts) a shift of this point; closing it closes the shift."
+msgstr "Al abrir este TPV se vincula (o inicia) un turno de este punto; al cerrarlo se cierra el turno."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,help:pos_shift_checklist_handover.field_pos_config__sch_block_closing model:ir.model.fields,help:pos_shift_checklist_handover.field_res_config_settings__pos_sch_block_closing
+msgid "Ordinary users cannot close the register while required checklist items are neither done nor skipped, or the required handover note is missing. A shift manager can force close or cancel the shift."
+msgstr "Los usuarios normales no pueden cerrar la caja mientras haya elementos obligatorios de la lista de control sin completar ni omitir, o falte la nota de relevo requerida. Un gerente de turno puede forzar el cierre del turno o cancelarlo."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__pos_user_id
+msgid "POS Cashier"
+msgstr "Cajero del TPV"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__pos_session_id
+msgid "POS Session"
+msgstr "Sesión de TPV"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__pos_session_name
+msgid "POS Session Reference"
+msgstr "Referencia de la sesión de TPV"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__pos_config_id model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.report_shift_checklist_document_pos model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.view_shift_checklist_shift_form_pos
+msgid "Point of Sale"
+msgstr "Punto de venta"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model,name:pos_shift_checklist_handover.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuración del TPV"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_shift_checklist_shift__pos_config_name
+msgid "Point of Sale Name"
+msgstr "Nombre del punto de venta"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model,name:pos_shift_checklist_handover.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Sesión TPV"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Register closed by %s without a shift checklist."
+msgstr "Caja cerrada por %s sin lista de control de turno."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model,name:pos_shift_checklist_handover.model_shift_checklist_shift
+msgid "Shift"
+msgstr "Turno"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Shift %(shift)s has no handover note yet. Ask the shift manager or the cashier who opened the register to write it."
+msgstr "El turno %(shift)s todavía no tiene nota de relevo. Pida al gerente de turno o al cajero que abrió la caja que la escriba."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Shift %(shift)s still has %(count)s required item(s) open and no handover note. Ask the shift manager or the cashier who opened the register to finish the checklist."
+msgstr "El turno %(shift)s todavía tiene %(count)s elemento(s) obligatorio(s) abierto(s) y no tiene nota de relevo. Pida al gerente de turno o al cajero que abrió la caja que complete la lista de control."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Shift %(shift)s still has %(count)s required item(s) open. Ask the shift manager or the cashier who opened the register to finish the checklist."
+msgstr "El turno %(shift)s todavía tiene %(count)s elemento(s) obligatorio(s) abierto(s). Pida al gerente de turno o al cajero que abrió la caja que complete la lista de control."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_pos_session__sch_shift_id model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.res_config_settings_view_form_shift_checklist
+msgid "Shift Checklist"
+msgstr "Lista de control de turno"
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,field_description:pos_shift_checklist_handover.field_pos_config__sch_point_id model:ir.model.fields,field_description:pos_shift_checklist_handover.field_res_config_settings__pos_sch_point_id
+msgid "Shift Checklist Point"
+msgstr "Punto de turno de la lista de control"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_config.py:0
+msgid "Shift Checklist settings changed by %(user)s while the register is open. Shift Point: %(old_point)s -> %(new_point)s. Block closing: %(old_block)s -> %(new_block)s."
+msgstr "Ajustes de la lista de control de turno modificados por %(user)s con la caja abierta. Punto de turno: %(old_point)s -> %(new_point)s. Bloquear el cierre: %(old_block)s -> %(new_block)s."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.module.module,shortdesc:base.module_pos_shift_checklist_handover
+msgid "Shift Checklists & Handover - POS"
+msgstr "Listas de control de turno y relevo - TPV"
+
+#. module: pos_shift_checklist_handover
+#: model_terms:ir.ui.view,arch_db:pos_shift_checklist_handover.res_config_settings_view_form_shift_checklist
+msgid "Shift Point"
+msgstr "Punto de turno"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "Shift checklist %s closed."
+msgstr "Lista de control de turno %s cerrada."
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.js:0
+msgid "Shift checklist not finished"
+msgstr "Lista de control de turno sin terminar"
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.xml:0
+msgid "Shift checklist:"
+msgstr "Lista de control de turno:"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "The shift checklist of a POS session is linked automatically."
+msgstr "La lista de control de turno de una sesión de TPV se vincula automáticamente."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_config.py:0
+msgid "The shift point %(point)s blocks the closing of a register, so it can only be used by one register. It is also used by %(registers)s."
+msgstr "El punto de turno %(point)s bloquea el cierre de una caja, por lo que solo puede usarlo una caja. También lo usa %(registers)s."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "There is no running shift linked to this register, so its checklist cannot be checked. A Point of Sale administrator or a shift manager can close the register."
+msgstr "No hay ningún turno en curso vinculado a esta caja, por lo que no se puede comprobar su lista de control. Un administrador del punto de venta o un gerente de turno puede cerrar la caja."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/shift_checklist_shift.py:0
+msgid "This shift is linked to the open register %s and closes together with it. Close the register; a shift manager can force close the shift."
+msgstr "Este turno está vinculado a la caja abierta %s y se cierra junto con ella. Cierre la caja; un gerente de turno puede forzar el cierre del turno."
+
+#. module: pos_shift_checklist_handover
+#: model:ir.model.fields,help:pos_shift_checklist_handover.field_shift_checklist_shift__pos_user_id
+msgid "User who opened the linked POS session. Set only by the opening of the register."
+msgstr "Usuario que abrió la sesión de TPV vinculada. Solo se establece al abrir la caja."
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_session.py:0
+msgid "You cannot see the shift checklist of this POS session."
+msgstr "No puede ver la lista de control de turno de esta sesión de TPV."
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.xml:0
+msgid "done"
+msgstr "completados"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_config.py:0
+msgid "none"
+msgstr "ninguno"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_config.py:0
+msgid "off"
+msgstr "no"
+
+#. module: pos_shift_checklist_handover
+#. odoo-python
+#: code:addons/pos_shift_checklist_handover/models/pos_config.py:0
+msgid "on"
+msgstr "sí"
+
+#. module: pos_shift_checklist_handover
+#. odoo-javascript
+#: code:addons/pos_shift_checklist_handover/static/src/app/components/popups/closing_popup/closing_popup.xml:0
+msgid "required item(s) open"
+msgstr "elemento(s) obligatorio(s) abierto(s)"

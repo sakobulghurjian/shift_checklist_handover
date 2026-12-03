@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_shift_checklist_point_user,shift.checklist.point staff,shift.checklist.point,shift_checklist_handover.group_shift_checklist_user,r,
+access_shift_checklist_point_manager,shift.checklist.point manager,shift.checklist.point,shift_checklist_handover.group_shift_checklist_manager,crud,
+rule_shift_checklist_point_company,Shift point multi-company,shift.checklist.point,,crud,"[('company_id', 'in', company_ids)]"
+access_shift_checklist_task_user,shift.checklist.task staff,shift.checklist.task,shift_checklist_handover.group_shift_checklist_user,r,
+access_shift_checklist_task_manager,shift.checklist.task manager,shift.checklist.task,shift_checklist_handover.group_shift_checklist_manager,crud,
+rule_shift_checklist_task_company,Shift task multi-company,shift.checklist.task,,crud,"[('company_id', 'in', company_ids)]"
+access_shift_checklist_shift_user,shift.checklist.shift staff read (own points),shift.checklist.shift,shift_checklist_handover.group_shift_checklist_user,r,"['|', ('point_id.user_ids', '=', False), ('point_id.user_ids', 'in', [user.id])]"
+access_shift_checklist_shift_user_update,shift.checklist.shift staff work (own running shifts),shift.checklist.shift,shift_checklist_handover.group_shift_checklist_user,cu,"[('state', 'in', ('draft', 'open')), '|', ('point_id.user_ids', '=', False), ('point_id.user_ids', 'in', [user.id])]"
+access_shift_checklist_shift_manager,shift.checklist.shift manager,shift.checklist.shift,shift_checklist_handover.group_shift_checklist_manager,crud,
+rule_shift_checklist_shift_company,Shift multi-company,shift.checklist.shift,,crud,"[('company_id', 'in', company_ids)]"
+access_shift_checklist_line_user,shift.checklist.line staff read (own points),shift.checklist.line,shift_checklist_handover.group_shift_checklist_user,r,"['|', ('shift_id.point_id.user_ids', '=', False), ('shift_id.point_id.user_ids', 'in', [user.id])]"
+access_shift_checklist_line_user_update,shift.checklist.line staff work (own running shifts),shift.checklist.line,shift_checklist_handover.group_shift_checklist_user,u,"[('shift_id.state', 'in', ('draft', 'open')), '|', ('shift_id.point_id.user_ids', '=', False), ('shift_id.point_id.user_ids', 'in', [user.id])]"
+access_shift_checklist_line_manager,shift.checklist.line manager,shift.checklist.line,shift_checklist_handover.group_shift_checklist_manager,crud,
+rule_shift_checklist_line_company,Shift checklist item multi-company,shift.checklist.line,,crud,"[('company_id', 'in', company_ids)]"
+access_shift_checklist_ack_user_read,shift.checklist.ack staff read (own points),shift.checklist.ack,shift_checklist_handover.group_shift_checklist_user,r,"['|', ('shift_id.point_id.user_ids', '=', False), ('shift_id.point_id.user_ids', 'in', [user.id])]"
+access_shift_checklist_ack_user_create,shift.checklist.ack staff create (own),shift.checklist.ack,shift_checklist_handover.group_shift_checklist_user,c,"[('user_id', '=', user.id)]"
+access_shift_checklist_ack_manager,shift.checklist.ack manager,shift.checklist.ack,shift_checklist_handover.group_shift_checklist_manager,crud,
+rule_shift_checklist_ack_company,Handover acknowledgement multi-company,shift.checklist.ack,,crud,"[('company_id', 'in', company_ids)]"
+access_shift_checklist_force_close_wizard_manager,shift.checklist.force.close.wizard manager,shift.checklist.force.close.wizard,shift_checklist_handover.group_shift_checklist_manager,crud,
